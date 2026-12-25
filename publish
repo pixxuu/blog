@@ -31,6 +31,7 @@ files = [post, *images(Kramdown::Document.new(body, input: "GFM").root).uniq]
 abort "Commit or unstage other changes first." unless system("git", "diff", "--cached", "--quiet")
 abort "Sync main with origin/main first." unless `git branch --show-current`.strip == "main" &&
   `git rev-parse HEAD`.strip == `git rev-parse origin/main`.strip
+Dir.mkdir("_posts") unless Dir.exist?("_posts")
 File.rename(draft, post)
 system("git", "--literal-pathspecs", "add", "-f", "--", *files, exception: true)
 system("git", "commit", "-m", "Publish #{name}", exception: true)

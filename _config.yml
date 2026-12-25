@@ -5,7 +5,8 @@ url: "https://pixxuu.github.io"
 baseurl: "/blog"
 timezone: Asia/Kolkata
 permalink: /:year/:month/:day/:title/
-exclude: [README.md, Gemfile, Gemfile.lock, vendor, publish]
+disable_disk_cache: true
+exclude: [.obsidian, README.md, Gemfile, Gemfile.lock, vendor, publish]
 
 defaults:
   - scope:
