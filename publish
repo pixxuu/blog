@@ -1,0 +1,37 @@
+#!/usr/bin/env ruby
+Dir.chdir(__dir__)
+require "bundler/setup"
+require "date"
+require "kramdown"
+require "kramdown-parser-gfm"
+require "uri"
+
+name = ARGV.first.to_s.delete_prefix("_drafts/").delete_suffix(".md")
+abort 'Usage: ./publish "My first post"' unless ARGV.size == 1 && name.match?(/\A[^._\/][^\/]*\z/)
+draft = "_drafts/#{name}.md"
+post = "_posts/#{Date.today}-#{name}.md"
+abort "No draft named #{name}." unless File.file?(draft) && !File.symlink?(draft)
+abort "#{post} already exists." if File.exist?(post)
+body = File.read(draft)
+abort "The draft is empty." if body.strip.empty?
+abort "Remove private %% comments and replace ![[embeds]] with Markdown first." if body.match?(/%%|!\[\[/)
+
+# Only stage real image embeds, never code examples or other drafts' attachments.
+def images(node)
+  return node.children.flat_map { |child| images(child) } unless node.type == :img
+  src = node.attr["src"]
+  return [] if src.match?(%r{\Ahttps?://})
+  file = URI::DEFAULT_PARSER.unescape(src.delete_prefix("../"))
+  abort "Check image: #{src}" unless file.match?(%r{\Aimages/[^/]+\.(png|jpe?g|gif|webp|avif|svg)\z}i) &&
+    File.file?(file) && !File.symlink?(file) && !File.symlink?("images")
+  [file]
+end
+
+files = [post, *images(Kramdown::Document.new(body, input: "GFM").root).uniq]
+abort "Commit or unstage other changes first." unless system("git", "diff", "--cached", "--quiet")
+abort "Sync main with origin/main first." unless `git branch --show-current`.strip == "main" &&
+  `git rev-parse HEAD`.strip == `git rev-parse origin/main`.strip
+File.rename(draft, post)
+system("git", "--literal-pathspecs", "add", "-f", "--", *files, exception: true)
+system("git", "commit", "-m", "Publish #{name}", exception: true)
+exec("git", "push", "origin", "main")

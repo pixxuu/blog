@@ -5,6 +5,7 @@ _site
 .bundle
 vendor
 /_drafts/
+/images/*
 /.obsidian/
 /.trash/
 .DS_Store
