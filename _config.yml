@@ -1,0 +1,22 @@
+title: "the cake is a lie"
+description: >-
+  A place to write.
+url: "https://pixxuu.github.io"
+baseurl: "/blog"
+timezone: Asia/Kolkata
+exclude:
+  - .obsidian
+  - .trash
+  - bin
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - about.markdown
+
+# Layouts and styles are kept locally for a minimal blog.
+plugins:
+  - jekyll-feed
+
+# Posts live at /2026/12/24/title/
+permalink: /:year/:month/:day/:title/

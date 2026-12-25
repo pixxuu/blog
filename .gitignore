@@ -1,0 +1,10 @@
+_site
+.sass-cache
+.jekyll-cache
+.jekyll-metadata
+.bundle
+vendor
+/_drafts/
+/.obsidian/
+/.trash/
+.DS_Store
