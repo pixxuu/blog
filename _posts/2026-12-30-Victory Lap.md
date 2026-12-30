@@ -16,8 +16,8 @@ It's been two years since I quit my design job. I vaguely remember what I set ou
 > *Masks on the babies, mask on an opp*  
 > *Wear masks in the neighborhood stores you shop*  
 > *But a mask won't hide who you are inside*  
-> *Look around, the reality's carved in lies*
-> -Kendrick Lamar (Count Me Out)
+> *Look around, the reality's carved in lies*  
+> \- Kendrick Lamar (Count Me Out)
 
 My ideas are not my own. My likings and my disdain is not my own. 
 My words are not my own. My experience had not been my own. 
