@@ -14,4 +14,6 @@ defaults:
       type: posts
     values:
       layout: post
+      # Use the original filename in templates unless the note specifies a title.
+      title: ""
       render_with_liquid: false

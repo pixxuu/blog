@@ -6,7 +6,7 @@ layout: default
 <ul class="post-list">
   {% for post in site.posts %}
   <li>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | default: post.slug | escape }}</a></h2>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
   </li>
   {% endfor %}

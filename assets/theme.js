@@ -2,19 +2,17 @@ const root = document.documentElement;
 const toggle = document.getElementById('theme-toggle');
 const preference = window.matchMedia('(prefers-color-scheme: dark)');
 
-function isDark() {
-  return root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches;
-}
-
 function updateToggle() {
-  const mode = isDark() ? 'light' : 'dark';
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches;
+  const mode = dark ? 'light' : 'dark';
+  const label = `Switch to ${mode} mode`;
   toggle.dataset.mode = mode;
-  toggle.setAttribute('aria-label', `Switch to ${mode} mode`);
-  toggle.setAttribute('title', `Switch to ${mode} mode`);
+  toggle.setAttribute('aria-label', label);
+  toggle.title = label;
 }
 
 toggle.addEventListener('click', () => {
-  const theme = isDark() ? 'light' : 'dark';
+  const theme = toggle.dataset.mode;
   root.dataset.theme = theme;
   try { localStorage.setItem('theme', theme); } catch (_) {}
   updateToggle();
