@@ -3,12 +3,15 @@
 1. **Write** a note in `_drafts`. The filename supplies the title. Paste photos
    normally. Put two Markdown images on the same line for a pair, or leave a
    blank line between them to stack them. Pairs also stack on small screens.
-2. **Preview** with `bundle exec jekyll serve --drafts` at
-   [localhost:4000/blog/](http://127.0.0.1:4000/blog/).
-3. **Publish** from this folder with `./publish "My first post"`. This moves
-   `_drafts/My first post.md` to `_posts` with today's date, commits the note
-   and the images it uses, and pushes to [GitHub Pages](https://pixxuu.github.io/blog/).
-   Edit the same file in `_posts` for later revisions.
+2. **Preview** with `bundle exec jekyll serve --drafts --livereload` at
+   [localhost:4000/blog/](http://127.0.0.1:4000/blog/). Your draft appears
+   in place of the published version.
+3. **Publish or update** with `./publish "My first post"`. Keep editing
+   `_drafts/My first post.md` in Obsidian and run the same command when ready.
+   It copies the note to `_posts` and pushes it with its linked images.
+   Keep the filename the same to preserve the original date and URL.
+   [Check deployment](https://github.com/pixxuu/blog/actions) if the
+   [live blog](https://pixxuu.github.io/blog/) hasn't updated yet.
 
 Drafts, new images and vault settings are ignored by Git. Anything committed
 to this repository is public.

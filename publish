@@ -9,12 +9,16 @@ require "uri"
 name = ARGV.first.to_s.delete_prefix("_drafts/").delete_suffix(".md")
 abort 'Usage: ./publish "My first post"' unless ARGV.size == 1 && name.match?(/\A[^._\/][^\/]*\z/)
 draft = "_drafts/#{name}.md"
-post = "_posts/#{Date.today}-#{name}.md"
 abort "No draft named #{name}." unless File.file?(draft) && !File.symlink?(draft)
-abort "#{post} already exists." if File.exist?(post)
 body = File.read(draft)
 abort "The draft is empty." if body.strip.empty?
 abort "Remove private %% comments and replace ![[embeds]] with Markdown first." if body.match?(/%%|!\[\[/)
+
+# Reuse the first publication date and URL when the same note is edited.
+matches = Dir["_posts/????-??-??-*.md"].select { |path| File.basename(path)[11..] == "#{name}.md" }
+abort "Multiple posts named #{name}. Check _posts first." if matches.size > 1
+post = matches.first || "_posts/#{Date.today}-#{name}.md"
+abort "Refusing to write through a symlink." if File.symlink?("_posts") || File.symlink?(post)
 
 # Only stage real image embeds, never code examples or other drafts' attachments.
 def images(node)
@@ -31,8 +35,16 @@ files = [post, *images(Kramdown::Document.new(body, input: "GFM").root).uniq]
 abort "Commit or unstage other changes first." unless system("git", "diff", "--cached", "--quiet")
 abort "Sync main with origin/main first." unless `git branch --show-current`.strip == "main" &&
   `git rev-parse HEAD`.strip == `git rev-parse origin/main`.strip
+changes = IO.popen(["git", "--literal-pathspecs", "status", "--porcelain", "--", post], &:read)
+abort "Save your changes to #{post} first." unless $?.success? && changes.empty?
 Dir.mkdir("_posts") unless Dir.exist?("_posts")
-File.rename(draft, post)
+File.write(post, body)
 system("git", "--literal-pathspecs", "add", "-f", "--", *files, exception: true)
-system("git", "commit", "-m", "Publish #{name}", exception: true)
-exec("git", "push", "origin", "main")
+if system("git", "diff", "--cached", "--quiet")
+  puts "No changes to publish for #{name}."
+  exit
+end
+action = matches.empty? ? "Publish" : "Update"
+system("git", "commit", "-m", "#{action} #{name}", exception: true)
+system("git", "push", "origin", "main", exception: true)
+puts "Pushed #{name}. Check deployment at https://github.com/pixxuu/blog/actions"
