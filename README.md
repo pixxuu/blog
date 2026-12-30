@@ -16,6 +16,11 @@
 Drafts, new images and vault settings are ignored by Git. Anything committed
 to this repository is public.
 
+Deployment uses `.github/workflows/pages.yml` to build with the locked Jekyll
+dependencies and publish to GitHub Pages on every push to `main`. The Pages
+source in repository settings must be **GitHub Actions**. To retry without
+an empty commit, run the **Deploy blog** workflow from the Actions tab.
+
 On a new Mac, run `bundle install` and open this folder as an Obsidian vault.
 Under **Files and links** set new notes to `_drafts`, attachments to `images`,
 link format to **Relative path to file**, and **Use Wikilinks** off.
